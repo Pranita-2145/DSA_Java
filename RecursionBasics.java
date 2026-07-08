@@ -60,9 +60,44 @@ class RecursionBasics{
         }
         return FirstOccur(arr, key, i + 1);
     }
+
+    //Last Occurence
+    public static int lastOccur(int [] arr, int key, int i){
+        if(i==arr.length){
+            return -1;
+        }
+        int isFound = lastOccur(arr, key, i + 1);
+        if(isFound == -1 && arr[i] == key){
+            return i;
+        }
+        return isFound;
+    }
+
+    //Print x^n
+    public static int power(int x, int n){
+        if(n==0){
+            return 1;
+        }
+        int nm1 = power(x, n -1);
+        int xn = x * nm1;
+        return xn;
+    }
+    //Print x^n optimized
+    public static int OpPow(int a, int n){
+        if(n==0){
+            return 1;
+        }
+        int halfpow = OpPow(a, n/2);
+        int halfpowsq = halfpow * halfpow;
+        if(n %2 !=0){
+            halfpowsq = a * halfpowsq;
+        }
+        return halfpowsq;
+    }
+    
     public static void main(String[] args) {
        int ans = fib(25);
        int arr[] = {1,3,4, 2,4};
-        System.out.println(FirstOccur(arr, 4, 0));
+        System.out.println(OpPow(2, 5));
     }
 }
